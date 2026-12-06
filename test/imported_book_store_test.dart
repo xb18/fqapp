@@ -16,6 +16,11 @@ void main() {
         bytes: File('test/fixtures/structured_blocks.epub').readAsBytesSync(),
       );
       final content = ChapterContent.fromCacheText(parsed.chapters.single.text);
+      final table = content.blocks.whereType<ChapterTableBlock>().single;
+      expect(table.rows, hasLength(4));
+      expect(table.rows.every((row) => row.length == 3), isTrue);
+      expect(table.headerRows, {0});
+      expect(table.rows[2][1], '编译错误（E110）');
       expect(
         content.blocks.whereType<ChapterCodeBlock>().single.text,
         contains('    const name = "egg"\n\n    if'),
